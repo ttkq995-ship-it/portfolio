@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trần Thị Kim Quyên | Marketing Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .bg-mammy-green { background-color: #10b981; }
+        .text-mammy-green { color: #10b981; }
+        .bg-mammy-orange { background-color: #f59e0b; }
+        .text-mammy-orange { color: #f59e0b; }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+        
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+        }
+        
+        .skill-tag:hover {
+            background-color: #10b981;
+            color: white;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 overflow-x-hidden">
+
+    <!-- 1. NAVBAR -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-mammy-green tracking-tight">
+                KIM <span class="text-mammy-orange">QUYÊN</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 font-semibold text-slate-600">
+                <a href="#about" class="hover:text-mammy-green transition-colors">Về Tôi</a>
+                <a href="#projects" class="hover:text-mammy-green transition-colors">Dự án</a>
+                <a href="#skills" class="hover:text-mammy-green transition-colors">Kỹ năng</a>
+                <a href="#contact" class="hover:text-mammy-green transition-colors">Liên hệ</a>
+                <a href="CV_TranThiKimQuyen_TTS Marketing.pdf" class="bg-mammy-green text-white px-5 py-2 rounded-full hover:bg-emerald-600 transition-all shadow-md flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> Xem CV PDF
+                </a>
+            </div>
+            
+            <!-- Mobile Toggle -->
+            <button class="md:hidden text-slate-600" id="menu-btn">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <section class="min-h-screen flex items-center pt-20 bg-gradient-to-br from-emerald-50 via-white to-amber-50">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1 space-y-6 reveal">
+                <div class="inline-block px-4 py-1 bg-emerald-100 text-mammy-green rounded-full text-sm font-bold uppercase tracking-wider">
+                    Marketing Intern
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-slate-900 leading-tight">
+                    TRẦN THỊ <br> <span class="text-mammy-green">KIM QUYÊN</span>
+                </h1>
+                <p class="text-xl text-slate-600 font-medium">
+                    Content & Digital Marketing | Sinh viên năm 3 Thương mại Điện tử
+                </p>
+                <p class="text-lg text-slate-500 leading-relaxed max-w-lg">
+                    Đam mê sáng tạo nội dung số và tối ưu hóa trải nghiệm khách hàng. Mong muốn mang sức trẻ và tư duy E-commerce đóng góp cho sự phát triển của <span class="font-bold text-mammy-orange">Mămmy Việt Nam</span>.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#contact" class="bg-mammy-orange text-white px-8 py-4 rounded-2xl font-bold shadow-lg hover:bg-amber-600 transition-all flex items-center gap-2">
+                        Liên hệ ngay <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#projects" class="bg-white text-mammy-green border-2 border-mammy-green px-8 py-4 rounded-2xl font-bold hover:bg-emerald-50 transition-all">
+                        Xem dự án
+                    </a>
+                </div>
+            </div>
+            
+            <div class="order-1 lg:order-2 flex justify-center reveal">
+                <div class="relative">
+                    <!-- Vòng tròn trang trí -->
+                    <div class="absolute -top-4 -left-4 w-full h-full border-4 border-mammy-orange rounded-full opacity-20 animate-pulse"></div>
+                    <div class="absolute -bottom-4 -right-4 w-full h-full border-4 border-mammy-green rounded-full opacity-20 animate-pulse" style="animation-delay: 1s;"></div>
+                    
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-8 border-white shadow-2xl overflow-hidden relative z-10">
+                        <!-- THAY LINK ẢNH ĐẠI DIỆN TẠI ĐÂY -->
+                        <img src="Screenshot 2026-04-01 160117.png" 
+                             alt="Trần Thị Kim Quyên" 
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. VỀ TÔI -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Về <span class="text-mammy-green">Tôi</span></h2>
+                <div class="w-20 h-1.5 bg-mammy-orange mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <div class="md:col-span-2 space-y-6 text-lg text-slate-600 leading-relaxed">
+                    <p>
+                        Chào bạn! Mình là <span class="font-bold text-slate-900">Trần Thị Kim Quyên</span>, sinh viên năm 3 chuyên ngành Thương mại Điện tử tại Đại học Công Nghệ Kỹ Thuật TP.HCM (HUTECH). 
+                    </p>
+                    <p>
+                        Với GPA <span class="font-bold text-mammy-green">3.5/4.0</span>, mình không chỉ tập trung vào lý thuyết mà còn tích cực tham gia các dự án thực tế. Mình đặc biệt yêu thích việc tạo ra những nội dung "chạm" đến cảm xúc khách hàng, đặc biệt là các sản phẩm dinh dưỡng cho trẻ em - nơi sự tận tâm và an toàn luôn được đặt lên hàng đầu.
+                    </p>
+                    <div class="flex gap-4 pt-4">
+                        <div class="flex flex-col items-center p-4 bg-emerald-50 rounded-2xl w-full">
+                            <span class="text-2xl font-bold text-mammy-green">3.5</span>
+                            <span class="text-xs font-bold text-slate-500 uppercase">GPA</span>
+                        </div>
+                        <div class="flex flex-col items-center p-4 bg-amber-50 rounded-2xl w-full">
+                            <span class="text-2xl font-bold text-mammy-orange">2+</span>
+                            <span class="text-xs font-bold text-slate-500 uppercase">Năm ĐH</span>
+                        </div>
+                        <div class="flex flex-col items-center p-4 bg-blue-50 rounded-2xl w-full">
+                            <span class="text-2xl font-bold text-blue-500">20+</span>
+                            <span class="text-xs font-bold text-slate-500 uppercase">Dự án</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 space-y-4">
+                    <h4 class="font-bold text-mammy-green flex items-center gap-2">
+                        <i data-lucide="target" class="w-5 h-5"></i> Mục tiêu
+                    </h4>
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        Trở thành một Marketer chuyên nghiệp, góp phần xây dựng cộng đồng mẹ bỉm sữa thông thái thông qua những nội dung giá trị trên đa nền tảng.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. DỰ ÁN & KINH NGHIỆM -->
+    <section id="projects" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Dự án & <span class="text-mammy-orange">Kinh nghiệm</span></h2>
+                <div class="w-20 h-1.5 bg-mammy-green mx-auto rounded-full"></div>
+            </div>
+
+            <div class="space-y-20">
+                <!-- Dự án 1 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start reveal">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-emerald-100 text-mammy-green rounded-2xl">
+                                <i data-lucide="video" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900">TikTok & TikTok Shop Management</h3>
+                                <p class="text-mammy-orange font-bold">Hạt dinh dưỡng Miền Nắng Healthy Foods</p>
+                            </div>
+                        </div>
+                        <p class="text-sm font-bold text-slate-400">01/2025 – 05/2025</p>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-mammy-green mt-1 flex-shrink-0"></i>
+                                <span>Quản lý kênh TikTok, sáng tạo nội dung cho dòng sản phẩm nông sản Việt.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-mammy-green mt-1 flex-shrink-0"></i>
+                                <span>Lên kịch bản & chỉnh sửa hơn 20 video bằng CapCut, đạt hơn 5.000 lượt xem.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-mammy-green mt-1 flex-shrink-0"></i>
+                                <span>Thiết kế hình ảnh Canva chuyên nghiệp, tối ưu hóa gian hàng TikTok Shop.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Gallery Dự án 1 -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <!-- THAY LINK ẢNH MINH CHỨNG TẠI ĐÂY -->
+                        <div class="overflow-hidden rounded-2xl shadow-lg hover-scale">
+                            <img src="https://picsum.photos/seed/tiktok1/400/600" alt="TikTok Analytics" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="overflow-hidden rounded-2xl shadow-lg hover-scale">
+                            <img src="https://picsum.photos/seed/tiktok2/400/600" alt="Product Design" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="overflow-hidden rounded-2xl shadow-lg hover-scale">
+                            <img src="https://picsum.photos/seed/tiktok3/400/600" alt="Video Thumbnail" class="w-full h-48 object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dự án 2 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start reveal">
+                    <div class="lg:order-2 space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-amber-100 text-mammy-orange rounded-2xl">
+                                <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900">Content Marketing Intern</h3>
+                                <p class="text-mammy-green font-bold">Công ty Giấc mơ thú cưng (PetDream)</p>
+                            </div>
+                        </div>
+                        <p class="text-sm font-bold text-slate-400">06/2025 – 08/2025</p>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-mammy-orange mt-1 flex-shrink-0"></i>
+                                <span>Lên ý tưởng & viết nội dung bài đăng Facebook thu hút tương tác.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-mammy-orange mt-1 flex-shrink-0"></i>
+                                <span>Xây dựng kịch bản video ngắn và ứng dụng AI tối ưu caption.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-mammy-orange mt-1 flex-shrink-0"></i>
+                                <span>Thiết kế Canva & chỉnh sửa CapCut phục vụ chiến dịch marketing.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Gallery Dự án 2 -->
+                    <div class="lg:order-1 grid grid-cols-2 gap-4">
+                        <!-- THAY LINK ẢNH MINH CHỨNG TẠI ĐÂY -->
+                        <div class="overflow-hidden rounded-2xl shadow-lg hover-scale">
+                            <img src="https://picsum.photos/seed/pet1/600/400" alt="Facebook Post" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="overflow-hidden rounded-2xl shadow-lg hover-scale">
+                            <img src="https://picsum.photos/seed/pet2/600/400" alt="Canva Design" class="w-full h-48 object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dự án 3 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start reveal">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-blue-100 text-blue-500 rounded-2xl">
+                                <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900">Content & Product Idea Member</h3>
+                                <p class="text-mammy-green font-bold">Dự án Kẹo dẻo năng lượng Manergy</p>
+                            </div>
+                        </div>
+                        <p class="text-sm font-bold text-slate-400">09/2025 – 11/2025</p>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 mt-1 flex-shrink-0"></i>
+                                <span>Tham gia thiết kế sản phẩm và xây dựng background research.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 mt-1 flex-shrink-0"></i>
+                                <span>Phân tích thị trường, hành vi khách hàng và đối thủ cạnh tranh.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Gallery Dự án 3 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- THAY LINK ẢNH MINH CHỨNG TẠI ĐÂY -->
+                        <div class="overflow-hidden rounded-2xl shadow-lg hover-scale">
+                            <img src="https://picsum.photos/seed/manergy1/600/400" alt="Research Slide" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="overflow-hidden rounded-2xl shadow-lg hover-scale">
+                            <img src="https://picsum.photos/seed/manergy2/600/400" alt="Product Prototype" class="w-full h-48 object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kinh nghiệm khác -->
+            <div class="mt-20 p-8 bg-white rounded-3xl border border-slate-100 reveal">
+                <h4 class="text-xl font-bold mb-6 flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-6 h-6 text-mammy-orange"></i> Kinh nghiệm khác
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-4 border-l-4 border-mammy-green bg-slate-50">
+                        <p class="font-bold">Nhân viên Chăm sóc Khách hàng</p>
+                        <p class="text-sm text-slate-500">Bệnh viện Đa khoa khu vực Thủ Đức | 12/2024 – Nay</p>
+                    </div>
+                    <div class="p-4 border-l-4 border-mammy-orange bg-slate-50">
+                        <p class="font-bold">Nhân viên Bán hàng Part-time</p>
+                        <p class="text-sm text-slate-500">Local brand thời trang | 12/2024 – 03/2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. KỸ NĂNG -->
+    <section id="skills" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Kỹ năng chuyên <span class="text-mammy-green">môn</span></h2>
+                <div class="w-20 h-1.5 bg-mammy-orange mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 reveal">
+                <!-- Skill Card -->
+                <div class="p-6 bg-slate-50 rounded-3xl text-center skill-tag transition-all shadow-sm">
+                    <i data-lucide="layout" class="w-8 h-8 mx-auto mb-3"></i>
+                    <p class="font-bold text-sm">Content Creation</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-3xl text-center skill-tag transition-all shadow-sm">
+                    <i data-lucide="smartphone" class="w-8 h-8 mx-auto mb-3"></i>
+                    <p class="font-bold text-sm">Social Media</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-3xl text-center skill-tag transition-all shadow-sm">
+                    <i data-lucide="palette" class="w-8 h-8 mx-auto mb-3"></i>
+                    <p class="font-bold text-sm">Canva Design</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-3xl text-center skill-tag transition-all shadow-sm">
+                    <i data-lucide="clapperboard" class="w-8 h-8 mx-auto mb-3"></i>
+                    <p class="font-bold text-sm">CapCut Video</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-3xl text-center skill-tag transition-all shadow-sm">
+                    <i data-lucide="cpu" class="w-8 h-8 mx-auto mb-3"></i>
+                    <p class="font-bold text-sm">AI Tools</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-3xl text-center skill-tag transition-all shadow-sm">
+                    <i data-lucide="search" class="w-8 h-8 mx-auto mb-3"></i>
+                    <p class="font-bold text-sm">SEO Basic</p>
+                </div>
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                <div class="p-8 bg-emerald-50 rounded-3xl">
+                    <h4 class="font-bold text-mammy-green mb-4">Kỹ năng mềm</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-white rounded-full text-sm font-semibold shadow-sm">Làm việc đa nhiệm</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm font-semibold shadow-sm">Quản lý deadline</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm font-semibold shadow-sm">Học hỏi nhanh</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm font-semibold shadow-sm">Giao tiếp tốt</span>
+                    </div>
+                </div>
+                <div class="p-8 bg-amber-50 rounded-3xl">
+                    <h4 class="font-bold text-mammy-orange mb-4">Công cụ & Chứng chỉ</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-white rounded-full text-sm font-semibold shadow-sm">MOS (Word, Excel)</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm font-semibold shadow-sm">Shopee/TikTok Shop</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm font-semibold shadow-sm">ChatGPT/Gemini</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LIÊN HỆ -->
+    <section id="contact" class="py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="text-4xl font-bold mb-6">Hãy cùng tạo nên <br> <span class="text-mammy-green">điều kỳ diệu!</span></h2>
+                    <p class="text-slate-400 mb-10 text-lg">
+                        Mình luôn sẵn sàng cho những cơ hội mới và những thử thách sáng tạo. Đừng ngần ngại liên hệ với mình nhé!
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-mammy-green rounded-2xl flex items-center justify-center">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400">Số điện thoại</p>
+                                <p class="text-xl font-bold">0914 614 595</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-mammy-orange rounded-2xl flex items-center justify-center">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400">Email</p>
+                                <p class="text-xl font-bold">ttkq995@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-blue-500 rounded-2xl flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400">Địa chỉ</p>
+                                <p class="text-xl font-bold">Thủ Đức, TP. Hồ Chí Minh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-10 rounded-[2rem] text-slate-800 reveal shadow-2xl">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm font-bold text-slate-500">Họ tên</label>
+                                <input type="text" class="w-full px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:outline-none focus:border-mammy-green transition-all">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-bold text-slate-500">Email</label>
+                                <input type="email" class="w-full px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:outline-none focus:border-mammy-green transition-all">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-slate-500">Lời nhắn</label>
+                            <textarea rows="4" class="w-full px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:outline-none focus:border-mammy-green transition-all"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-mammy-green text-white py-4 rounded-xl font-bold shadow-lg hover:bg-emerald-600 transition-all">
+                            Gửi tin nhắn
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="mt-24 pt-12 border-t border-slate-800 text-center text-slate-500 text-sm">
+                <p>© 2026 Trần Thị Kim Quyên. Built with ❤️ for Mămmy Việt Nam.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Reveal animations on scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const menu = document.querySelector('.md\\:flex');
+        menuBtn.addEventListener('click', () => {
+            // Simple toggle for demo
+            alert("Tính năng menu mobile sẽ hiển thị tại đây!");
+        });
+    </script>
+</body>
+</html>
